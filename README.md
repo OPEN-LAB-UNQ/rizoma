@@ -106,7 +106,7 @@ Prototipo para generar redes. Las sugerencias son hipótesis para conversar, no 
 
 ## Autoría y licencia
 
-Maximiliano Ariel Pérez, Ana Belén Gómez Reyes y Enrique Álvarez.
+Maximiliano Ariel Pérez, Ana Belén Gómez Reyes y Carlos Enrique Álvarez Paz.
 
 Contacto de mantenimiento: <maximilianoperez1981@gmail.com>.
 
