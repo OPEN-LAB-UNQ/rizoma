@@ -15,7 +15,7 @@ from auth import get_current_user
 from database import get_db
 from services.limites import limitar
 from services import (claude_service, conjunto_service, embedding_service, privacy_notice, rizoma_service,
-                      sugerencias_service, visibilidad)
+                      sugerencias_service, visibilidad, trazabilidad)
 
 router = APIRouter(prefix="/api/users", tags=["users"])
 
@@ -471,7 +471,7 @@ def explicacion_sugerencia(
     return schemas.ExplicacionSugerencia(
         id=other.id,
         explicacion=_personalizar_texto(explicacion, user, visto, mapa_rizoma),
-        relationship_edges=_personalize_ai_edges(edges, user, visto, mapa_rizoma),
+        relationship_edges=_personalize_ai_edges(trazabilidad.marcar_respaldo(edges, user, other), user, visto, mapa_rizoma),
         ai_suggestion_id=suggestion_id,
         degradado=str(modelo).startswith("local-"),
     )

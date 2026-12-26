@@ -1157,7 +1157,8 @@ async function cargarExplicacion(details, personId) {
   if (!details.open) return;
   const destino = details.querySelector('.explicacion-ia');
   const pintar = r => {
-    destino.innerHTML = `<p>${escapeHtml(r.explicacion || 'El modelo no devolvió una explicación para este par.')}</p>
+    destino.innerHTML = `<p class="redactado-ia"><strong>Redactado por la IA</strong></p>
+      <p>${escapeHtml(r.explicacion || 'El modelo no devolvió una explicación para este par.')}</p>
       ${r.degradado ? '<span class="badge alerta" title="El servicio de IA no respondió; la explicación la produjo el respaldo local.">Explicación preliminar</span>' : ''}
       ${renderRelationshipEdges(r.relationship_edges)}`;
   };
@@ -1198,6 +1199,13 @@ function outcomeButtons(targetType, targetId) {
     </div>`;
 }
 
+// De donde sale cada relacion: lo calcula el servidor comparando con los perfiles.
+const RESPALDO = {
+  declarado: 'Está en los dos perfiles',
+  relacion_ia: 'Los temas están en los perfiles; la relación la propone la IA',
+  sin_respaldo: 'La IA nombra un tema que no figura en el perfil',
+};
+
 function renderRelationshipEdges(edges) {
   if (!edges || !edges.length) return '';
   return `<div class="relationship-edges">${edges.slice(0, 4).map(e => `
@@ -1205,6 +1213,7 @@ function renderRelationshipEdges(edges) {
       <span>${escapeHtml(e.label || 'vínculo')}</span>
       <strong>${escapeHtml(e.source_node || '')}</strong>
       <em>${escapeHtml(e.text || '')}</em>
+      ${RESPALDO[e.respaldo] ? `<small class="respaldo respaldo-${escapeAttr(e.respaldo)}">${RESPALDO[e.respaldo]}</small>` : ''}
     </div>`).join('')}</div>`;
 }
 

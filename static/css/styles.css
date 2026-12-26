@@ -491,6 +491,9 @@ header{grid-template-columns:minmax(220px,280px) minmax(0,1fr) auto;padding:8px 
 .relationship-edge span{font-size:10px;text-transform:uppercase;font-weight:900;color:var(--muted);letter-spacing:.03em}
 .relationship-edge strong{font-size:13px;color:var(--ink);line-height:1.2;overflow-wrap:anywhere}
 .relationship-edge em{font-style:normal;color:var(--muted);font-size:12px;line-height:1.3}
+.relationship-edge .respaldo{font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:3px}
+.relationship-edge .respaldo-declarado{color:#2f855a}.relationship-edge .respaldo-sin_respaldo{color:var(--ink);font-weight:700}
+.redactado-ia{font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-bottom:2px}
 .relationship-edge.kind-offer_to{border-left-color:#2f855a}.relationship-edge.kind-learn_from{border-left-color:#2b6cb0}.relationship-edge.kind-shared_interest{border-left-color:#b7791f}
 .outcome-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .outcome-actions button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:7px 6px;font-size:11px;font-weight:900;cursor:pointer;line-height:1.12;min-height:32px;white-space:normal;overflow-wrap:anywhere}
