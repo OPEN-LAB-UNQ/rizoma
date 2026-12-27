@@ -292,13 +292,13 @@ if STATIC_DIR.exists():
 
     @app.get("/privacidad", include_in_schema=False)
     def privacy_page():
-        response = FileResponse(str(privacy_notice.NOTICE_PATH), media_type="text/html; charset=utf-8")
+        response = HTMLResponse(privacy_notice.leer_aviso())
         response.headers["Cache-Control"] = "no-store, max-age=0"
         return response
 
     @app.get("/presentacion", include_in_schema=False)
     def presentation_page():
-        response = FileResponse(str(STATIC_DIR / "presentacion.html"), media_type="text/html; charset=utf-8")
+        response = HTMLResponse(privacy_notice.completar((STATIC_DIR / "presentacion.html").read_text(encoding="utf-8")))
         response.headers["Cache-Control"] = "no-cache"
         return response
 

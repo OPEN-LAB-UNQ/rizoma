@@ -68,6 +68,8 @@ Perfiles ficticios para probar: `scripts/conjunto_demo.py` y `scripts/recursos_d
 
 ## Actualizar una instalación
 
+Antes de actualizar desde una versión anterior, cargar en `.env` las cinco variables `PRIVACIDAD_*` de `.env.example` con el mismo texto que ya mostraba el aviso. Si falta o cambia algo, la aplicación no arranca, porque el aviso publicado no coincide con su versión registrada.
+
 Respaldar la base, actualizar el código y las dependencias, aplicar los archivos nuevos de `sql/` **antes** de reiniciar y correr las pruebas.
 
 Desde la versión 2.2 a la 2.3 hay que aplicar `sql/2026_11_26_autorizacion_institucional.sql`. Las sesiones anteriores dejan de valer, y las cuentas de docente u organización y las credenciales verificadas quedan pendientes hasta que la administración las habilite (ver [SECURITY.md](SECURITY.md)).
