@@ -18,6 +18,12 @@ class Settings(BaseSettings):
     allowed_hosts: str = "rizoma.entornodepruebas.com.ar,kanban.entornodepruebas.com.ar,desarrollo3.entornodepruebas.com.ar,66.97.41.23,127.0.0.1,localhost"
     initial_admin_password: str = ""
     environment: str = "production"
+    # Quién responde por los datos de ESTA instalación; se muestra en el aviso de privacidad.
+    privacidad_responsable: str = ""
+    privacidad_responsable_corto: str = ""
+    privacidad_domicilio: str = ""
+    privacidad_referente: str = ""
+    privacidad_contacto: str = ""
 
     @property
     def cors_origins(self) -> list[str]:

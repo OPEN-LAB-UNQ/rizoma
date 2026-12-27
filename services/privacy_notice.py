@@ -7,6 +7,7 @@ versión leyó cada persona y cuándo; no certifica su identidad ni autoriza uso
 adicionales de sus datos.
 """
 import hashlib
+import html
 from datetime import datetime
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from sqlalchemy.orm import Session
 
 import models
 from auth import get_current_user
+from config import settings
 from database import get_db
 
 NOTICE_VERSION = "2026-11-26.1"
@@ -27,8 +29,28 @@ def huella(texto: str) -> str:
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
 
 
+PENDIENTE = ("<p><strong>Aviso sin completar.</strong> Quien instala esta copia tiene que cargar "
+             "los datos de su responsable y su contacto antes de usarla con personas.</p>\n    ")
+
+
+def completar(texto: str) -> str:
+    """Pone en el texto los datos de quien opera esta instalación (variables PRIVACIDAD_*)."""
+    datos = {
+        "PRIVACIDAD_RESPONSABLE": (settings.privacidad_responsable, "[Responsable de la instalación]"),
+        "PRIVACIDAD_RESPONSABLE_CORTO": (settings.privacidad_responsable_corto, "[Responsable de la instalación]"),
+        "PRIVACIDAD_DOMICILIO": (settings.privacidad_domicilio, "[domicilio]"),
+        "PRIVACIDAD_REFERENTE": (settings.privacidad_referente, "[Nombre del referente]"),
+        "PRIVACIDAD_CONTACTO": (settings.privacidad_contacto, "[correo de contacto]"),
+    }
+    falta = not all(valor.strip() for valor, _ in datos.values())
+    texto = texto.replace("{{AVISO_PENDIENTE}}", PENDIENTE if falta else "")
+    for clave, (valor, marcador) in datos.items():
+        texto = texto.replace("{{" + clave + "}}", html.escape(valor.strip(), quote=True) or marcador)
+    return texto
+
+
 def leer_aviso() -> str:
-    texto = NOTICE_PATH.read_text(encoding="utf-8")
+    texto = completar(NOTICE_PATH.read_text(encoding="utf-8"))
     if NOTICE_VERSION not in texto:
         raise RuntimeError(f"static/privacidad.html no menciona la versión vigente {NOTICE_VERSION}")
     return texto
