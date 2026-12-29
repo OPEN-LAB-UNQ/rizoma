@@ -113,3 +113,7 @@ Maximiliano Ariel Pérez, Ana Belén Gómez Reyes y Carlos Enrique Álvarez Paz.
 Contacto de mantenimiento: <maximilianoperez1981@gmail.com>.
 
 Código bajo licencia [MIT](LICENSE). Las tipografías de `static/fonts/` tienen sus propias licencias (SIL Open Font License), incluidas en esa carpeta.
+
+## Alcance territorial
+
+Este proyecto no se ofrece como servicio ni se comercializa en la Unión Europea ni en Estados Unidos. Quien instale o use una copia es responsable de cumplir las leyes del lugar donde lo haga.
