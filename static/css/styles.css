@@ -310,8 +310,8 @@ img.avatar{display:block}
 .manual-do-dont ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.55}
 
 /* Auth modal */
-.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-box{background:var(--panel);border:1px solid var(--line);border-radius:6px;width:min(430px,92vw);padding:30px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
+.auth-box{margin:auto 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;width:min(430px,92vw);padding:30px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
 .auth-logo{text-align:center;margin-bottom:20px}
 .auth-logo .logo{margin:0 auto 12px;width:92px;height:92px}
 .auth-logo h2{margin:0;font-family:var(--font-display);font-weight:800;font-size:22px}
