@@ -250,10 +250,11 @@ async function doRegister() {
   const pass = document.getElementById('regPass').value;
   const role = 'student';
   const inst = document.getElementById('regInst').value.trim();
-  if (!name || !email || !pass) { showAuthError('Completá todos los campos'); return; }
+  const invitacion = document.getElementById('regInvitacion').value.trim();
+  if (!name || !email || !pass || !invitacion) { showAuthError('Completá todos los campos, incluido el código de invitación'); return; }
   if (!document.getElementById('regAviso').checked) { showAuthError('Para crear la cuenta, confirmá que leíste el aviso de privacidad.'); return; }
   try {
-    const data = await api('POST', '/auth/register', { name, email, password: pass, role, institution: inst, aviso_version: AVISO_PRIVACIDAD_VERSION });
+    const data = await api('POST', '/auth/register', { name, email, password: pass, role, institution: inst, aviso_version: AVISO_PRIVACIDAD_VERSION, invitacion });
     if (!data) return;
     limpiarDatosLocales();
     authToken = null;

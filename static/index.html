@@ -64,6 +64,7 @@
         <select id="regRole" disabled><option value="student">Participante</option></select><small>Los permisos institucionales requieren habilitación de administración.</small>
       </div>
       <div class="form-group"><label>Institución</label><input type="text" id="regInst" placeholder="Ej: UNQ, UNLP, UBA..."></div>
+      <div class="form-group"><label>Código de invitación</label><input type="text" id="regInvitacion" autocomplete="off" maxlength="128"><small>El registro es solo por invitación.</small></div>
       <label class="aviso-check"><input type="checkbox" id="regAviso"> Leí el <a href="/privacidad" target="_blank" rel="noopener">aviso de privacidad</a>. Esta confirmación no autoriza difusión ni usos adicionales de mis datos.</label>
       <button class="btn" style="width:100%" onclick="doRegister()">Crear cuenta</button>
     </div>
@@ -613,7 +614,7 @@
   Rizoma · Producto de Open Lab, con Maximiliano Perez.
 </footer>
 
-<script src="static/js/app.js?v=20261225-trazabilidad"></script>
+<script src="static/js/app.js?v=20261231-invitacion"></script>
 </body>
 </html>
 

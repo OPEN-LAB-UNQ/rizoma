@@ -417,6 +417,15 @@ class PrivacyPurgeAudit(Base):
     purged_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
 
+class Invitation(Base):
+    """Invitación de un solo uso para registrarse. Se guarda la huella del código, no el código."""
+    __tablename__ = 'invitations'
+    code_hash = Column(String(64), primary_key=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    used_at = Column(DateTime, nullable=True)
+
+
 class AuthLimit(Base):
     __tablename__ = 'auth_limits'
     bucket = Column(String(64),primary_key=True)

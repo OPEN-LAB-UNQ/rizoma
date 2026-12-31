@@ -34,6 +34,7 @@ class RegisterRequest(BaseModel):
     institution: str = Field(default="", max_length=120)
     # Versión del aviso de privacidad que la persona confirmó haber leído al registrarse.
     aviso_version: str = Field(default="", max_length=40)
+    invitacion: str = Field(default="", max_length=128)
 
     @field_validator("password")
     @classmethod

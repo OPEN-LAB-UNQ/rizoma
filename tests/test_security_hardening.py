@@ -8,7 +8,7 @@ from sqlalchemy.orm import sessionmaker
 import main,models,auth
 from database import Base,get_db
 from config import Settings,settings
-from services import auth_limits,privacy_notice
+from services import auth_limits,privacy_notice,invitaciones
 from routers.projects import _can_review_project
 from routers.copilot import _extract_docx,MAX_DOCX_XML_BYTES
 
@@ -27,8 +27,12 @@ def env(tmp_path):
     yield client,Session
     client.close();main.app.dependency_overrides.clear();engine.dispose()
 
-def register(client,email='security@example.com',role='teacher'):
-    return client.post('/auth/register',json={'name':'Security Test','email':email,'password':'Secure-testing-1234','role':role,'institution':'Example','aviso_version':privacy_notice.NOTICE_VERSION})
+def invitar(dias=14):
+    for db in main.app.dependency_overrides[get_db]():
+        return invitaciones.crear(db,dias)
+
+def register(client,email='security@example.com',role='teacher',invitacion=None,aviso=None):
+    return client.post('/auth/register',json={'invitacion':invitar() if invitacion is None else invitacion,'name':'Security Test','email':email,'password':'Secure-testing-1234','role':role,'institution':'Example','aviso_version':privacy_notice.NOTICE_VERSION if aviso is None else aviso})
 
 def login(client,email='security@example.com'):
     return client.post('/auth/login',json={'email':email,'password':'Secure-testing-1234'})
@@ -140,3 +144,27 @@ def test_login_limits_and_wrong_password(env):
         assert client.post('/auth/login',json={'email':'absent@example.com','password':'not-valid'}).status_code==401
     r=client.post('/auth/login',json={'email':'absent@example.com','password':'not-valid'})
     assert r.status_code==429 and 'retry-after' in r.headers
+
+def test_registro_solo_con_invitacion_de_un_uso(env):
+    client,Session=env
+    assert register(client,invitacion='').status_code==403
+    assert register(client,invitacion='codigo-inventado').status_code==403
+    assert register(client,invitacion=invitar(dias=-1)).status_code==403
+    codigo=invitar()
+    assert register(client,email='demo.unq.99@example.com',invitacion=codigo).status_code==400
+    assert register(client,email='DEMO.VIVO.x@example.com',invitacion=codigo).status_code==400
+    assert register(client,invitacion=codigo,aviso='').status_code==422
+    with Session() as db:assert db.query(models.User).count()==0
+    assert register(client,invitacion=codigo).status_code==202
+    assert register(client,email='otra@example.com',invitacion=codigo).status_code==403
+    with Session() as db:
+        assert db.query(models.User).count()==1 and db.query(models.PrivacyAcknowledgment).count()==1
+    assert login(client).status_code==200
+
+def test_cuenta_anterior_sigue_entrando(env):
+    client,Session=env
+    with Session() as db:
+        db.add(models.User(email='security@example.com',name='Anterior',role='student',
+                           password_hash=auth.hash_password('Secure-testing-1234')));db.commit()
+    assert login(client).status_code==200
+    assert client.get('/api/users/me').status_code==200
