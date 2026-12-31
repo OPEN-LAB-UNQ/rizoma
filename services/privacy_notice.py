@@ -20,7 +20,7 @@ from auth import get_current_user
 from config import settings
 from database import get_db
 
-NOTICE_VERSION = "2026-11-26.1"
+NOTICE_VERSION = "2026-12-31.1"
 NOTICE_PATH = Path(__file__).resolve().parent.parent / "static" / "privacidad.html"
 CODIGO_PENDIENTE = "aviso_privacidad_pendiente"
 
@@ -36,11 +36,11 @@ PENDIENTE = ("<p><strong>Aviso sin completar.</strong> Quien instala esta copia 
 def completar(texto: str) -> str:
     """Pone en el texto los datos de quien opera esta instalación (variables PRIVACIDAD_*)."""
     datos = {
-        "PRIVACIDAD_RESPONSABLE": (settings.privacidad_responsable, "[Responsable de la instalación]"),
-        "PRIVACIDAD_RESPONSABLE_CORTO": (settings.privacidad_responsable_corto, "[Responsable de la instalación]"),
+        "PRIVACIDAD_RESPONSABLE": (settings.privacidad_responsable, "[RESPONSABLE DEL TRATAMIENTO]"),
+        "PRIVACIDAD_RESPONSABLE_CORTO": (settings.privacidad_responsable_corto, "[RESPONSABLE DEL TRATAMIENTO]"),
         "PRIVACIDAD_DOMICILIO": (settings.privacidad_domicilio, "[domicilio]"),
         "PRIVACIDAD_REFERENTE": (settings.privacidad_referente, "[Nombre del referente]"),
-        "PRIVACIDAD_CONTACTO": (settings.privacidad_contacto, "[correo de contacto]"),
+        "PRIVACIDAD_CONTACTO": (settings.privacidad_contacto, "[CORREO DE CONTACTO]"),
     }
     falta = not all(valor.strip() for valor, _ in datos.values())
     texto = texto.replace("{{AVISO_PENDIENTE}}", PENDIENTE if falta else "")

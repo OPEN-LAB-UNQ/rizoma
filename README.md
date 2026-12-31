@@ -62,6 +62,12 @@ uvicorn main:app --host 127.0.0.1 --port 8000
 for f in sql/*.sql; do psql -d rizoma -f "$f"; done
 ```
 
+El registro es solo por invitación de un solo uso. Para crear una:
+
+```bash
+PYTHONPATH=. .venv/bin/python -B scripts/crear_invitacion.py
+```
+
 La cookie de sesión es `Secure`: fuera de `localhost`, publicar la aplicación con HTTPS detrás de un servidor web que envíe `X-Forwarded-For`.
 
 Perfiles ficticios para probar: `scripts/conjunto_demo.py` y `scripts/recursos_demo.py` (solo cuentas `demo.*@rizoma.local`).
@@ -116,4 +122,6 @@ Código bajo licencia [MIT](LICENSE). Las tipografías de `static/fonts/` tienen
 
 ## Alcance territorial
 
-Este proyecto no se ofrece como servicio ni se comercializa en la Unión Europea ni en Estados Unidos. Quien instale o use una copia es responsable de cumplir las leyes del lugar donde lo haga.
+El servicio del sitio se ofrece hoy en América Latina. Todavía no se ofrece en la Unión Europea, el resto de Europa ni Estados Unidos. El código es abierto y puede descargarse desde cualquier lugar.
+
+Quien descarga, instala o usa este programa por su cuenta, sea una persona o una institución, es responsable de su instalación, de los datos personales que trate y de cumplir las normas de su país. Ni los autores, ni OPEN LAB, ni la Universidad Nacional de Quilmes operan esas instalaciones, acceden a sus datos ni responden por ellas.

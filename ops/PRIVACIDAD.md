@@ -80,8 +80,8 @@ token y los datos de la persona (`aa_token`, `rizoma_*`). Las respuestas de
 
 ## Responsable
 
-OPEN LAB, de la Universidad Nacional de Quilmes (decisión del 18/10/2026; aviso
-2026-10-18.2). Referente operativo: Maximiliano Ariel Pérez, director de OPEN LAB.
+[RESPONSABLE DEL TRATAMIENTO]. Referente operativo y contacto: [CORREO DE CONTACTO].
+Cada instalación completa estos datos (variables `PRIVACIDAD_*`).
 
 ## Nombres en puentes y equipos (cohortes)
 

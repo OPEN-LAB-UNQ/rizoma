@@ -104,7 +104,7 @@ async function apiForm(url, formData) {
 // ── Privacidad ────────────────────────────────────────────────────────────────
 // Debe coincidir con NOTICE_VERSION (services/privacy_notice.py). Si no
 // coincide, el registro no deja constancia y el aviso se pide al ingresar.
-const AVISO_PRIVACIDAD_VERSION = '2026-11-26.1';
+const AVISO_PRIVACIDAD_VERSION = '2026-12-31.1';
 let avisoPrivacidadVersion = AVISO_PRIVACIDAD_VERSION;
 
 // Lo que esta aplicación deja en el navegador y se borra al salir o al cambiar de cuenta.

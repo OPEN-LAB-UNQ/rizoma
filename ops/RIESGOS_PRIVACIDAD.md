@@ -11,7 +11,7 @@
 | Servicios de terceros en la interfaz | Tipografías alojadas desde el 18/10; las imágenes de algunos proyectos siguen viniendo de Unsplash. | Declarado en el aviso; alojar o quitar esas imágenes. |
 | Puerto de la aplicación | uvicorn escucha en `0.0.0.0:6162` y el firewall acepta todo; desde afuera no respondió el 13/10. | Pasar a `--host 127.0.0.1` (nginx ya hace de proxy). |
 | Contraseña de la base | Estaba como valor por defecto en `config.py` y quedó en el historial de git. | Quitada del código (18/10); falta cambiar la contraseña del rol `alma` y actualizar `.env`. |
-| Responsable del tratamiento | OPEN LAB (UNQ), decidido el 18/10. | Aviso 2026-10-18.2. |
+| Responsable del tratamiento | [RESPONSABLE DEL TRATAMIENTO]. Contacto: [CORREO DE CONTACTO]. | Aviso de privacidad. |
 | Nombre completo visible para todo el conjunto | Hasta el 18/10 sugerencias, feed, búsqueda y paneles mostraban el nombre completo. | Desplegado el 18/10 (15:34): inicial y apellido por defecto y controles por persona (`services/visibilidad.py`). |
 | Perfil público y mensajes entre conjuntos | `GET /api/users/{id}` devolvía cualquier perfil y se podía escribir a cualquier id. | Desplegado el 18/10 (15:34): 404 fuera del propio conjunto (salvo administración). |
 | Nombres en el camino enviado al modelo | «Preguntarle a la red» mandaba al modelo el camino con nombres de personas y usaba toda la base. | Desplegado el 18/10 (15:34): camino sin nombres («quien pregunta → tema → otra persona…»), solo el conjunto. El simulador también quedó acotado al conjunto. |

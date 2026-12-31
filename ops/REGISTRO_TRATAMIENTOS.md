@@ -15,7 +15,7 @@ Actualizar este archivo con cada función nueva que guarde o envíe datos person
 | Mensajes, conexiones, publicaciones, postulaciones, credenciales | contenido y metadatos | tablas homónimas | emisor y receptor; publicaciones: el conjunto | mientras exista la cuenta |
 | Resultados de sugerencias | «En curso», «Sirvió», «Colaboró» | `match_outcomes` | la persona; análisis agregado | mientras exista la cuenta |
 | Lecturas de la red (actividades, demanda, puentes) | agregados; nombres de puentes y equipos: administración todos, docentes y organizaciones solo su cohorte (institución) | `emerging_activities`, `network_insights` | según rol | hasta la próxima corrida |
-| Evaluación a ciegas | pares anonimizados y calificaciones | `blind_pairs`, `blind_ratings` | administración | mientras exista la cuenta |
+| Evaluación a ciegas | pares seudonimizados y calificaciones | `blind_pairs`, `blind_ratings` | administración | mientras exista la cuenta |
 | Constancia del aviso | versión y fecha por cuenta | `privacy_acknowledgments` | administración | mientras exista la cuenta |
 | Pedidos de derechos | tipo, detalle, estado, seudónimo | `privacy_requests` | administración | registro permanente (sin datos personales tras una baja) |
 | Auditoría de supresiones y depuraciones | seudónimo, cantidades, huella, respaldo usado | `privacy_purge_audit` | administración | permanente |
